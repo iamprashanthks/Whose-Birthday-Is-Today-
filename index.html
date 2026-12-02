@@ -1,0 +1,1243 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Whose Birthday Is Today? — Celebrity Birthdays &amp; Movie Age Explorer</title>
+
+  <!-- Primary SEO Meta Tags -->
+  <meta name="description"
+    content="Discover famous actors, directors, and celebrities born today or on any calendar date. Read biographies and calculate their exact age at the release of every movie they starred in." />
+  <meta name="keywords"
+    content="whose birthday is today, celebrity birthdays today, actor age in movie, movie release age calculator, famous actor birthdays, filmography age explorer" />
+  <meta name="author" content="Whose Birthday Is Today?" />
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+  <meta name="theme-color" content="#0b0f19" media="(prefers-color-scheme: dark)" />
+  <meta name="theme-color" content="#f8fafc" media="(prefers-color-scheme: light)" />
+
+  <!-- Favicons & App Icons -->
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png" />
+  <link rel="manifest" href="site.webmanifest" />
+  <link rel="alternate" type="text/plain" title="LLM Context Summary" href="llms.txt" />
+
+  <!-- Open Graph / Social Preview -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Whose Birthday Is Today?" />
+  <meta property="og:locale" content="en_US" />
+  <meta property="og:title" content="Whose Birthday Is Today? — Celebrity Birthdays &amp; Movie Age Explorer" />
+  <meta property="og:description"
+    content="Explore actors and filmmakers celebrating a birthday today, search any celebrity, and calculate their exact age at the release of every film." />
+  <meta property="og:image" content="og-image.png" />
+  <meta property="og:image:type" content="image/png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt"
+    content="Whose Birthday Is Today? — Celebrity Birthdays and Exact Age in Every Movie preview card" />
+
+  <!-- Twitter / X Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Whose Birthday Is Today? — Celebrity Birthdays &amp; Movie Age Explorer" />
+  <meta name="twitter:description"
+    content="Discover celebrities born today and see their exact age at every movie's release date." />
+  <meta name="twitter:image" content="og-image.png" />
+  <meta name="twitter:image:alt"
+    content="Whose Birthday Is Today? — Celebrity Birthdays and Exact Age in Every Movie" />
+
+  <!-- AEO & GEO Structured Data (Schema.org JSON-LD) -->
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebApplication",
+          "name": "Whose Birthday Is Today?",
+          "alternateName": "Celebrity Birthdays & Movie Age Explorer",
+          "description": "Interactive celebrity birthday and filmography explorer that shows actors and directors born on any selected calendar date and calculates their exact age at each movie's release date.",
+          "applicationCategory": "EntertainmentApplication",
+          "operatingSystem": "Any",
+          "browserRequirements": "Requires JavaScript",
+          "inLanguage": "en",
+          "image": "og-image.png",
+          "offers": {
+            "@type": "Offer",
+            "price": "0",
+            "priceCurrency": "USD"
+          },
+          "featureList": [
+            "Daily celebrity birthday lookup powered by Wikidata and Wikipedia",
+            "Global celebrity search by name via TMDB",
+            "Exact age calculation at each movie's release date",
+            "Optional estimated filming age (-1 year) toggle",
+            "Light and dark mode theme support"
+          ]
+        },
+        {
+          "@type": "WebSite",
+          "name": "Whose Birthday Is Today?",
+          "description": "Find celebrities born today and calculate how old actors were in every movie."
+        },
+        {
+          "@type": "FAQPage",
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "How do I find out which celebrities have a birthday today?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Whose Birthday Is Today? automatically loads notable stage, film, and television actors and directors born on today's calendar date. You can also use the date picker in the top bar to browse any month and day of the year."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "How is an actor's age in each movie calculated?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "The Movie Age Calculator compares the celebrity's exact birth date (YYYY-MM-DD) against each film's official release date, accounting for exact month and day boundaries."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Can I check how old a celebrity was during filming?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Yes. In the Movies tab, enable the 'Est. filming age (-1 yr)' toggle to estimate the actor's age during principal photography roughly one year prior to theatrical release."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Where does the celebrity birthday and filmography data come from?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Daily birthday lists are queried from Wikidata SPARQL and Wikipedia's On This Day Births feed, while biographies, portraits, global search, and movie credits are provided by The Movie Database (TMDB)."
+              }
+            }
+          ]
+        }
+      ]
+    }
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@700;800&display=swap"
+    rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'sans-serif'],
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    .font-heading {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+
+    /* Custom Scrollbar for Horizontal Strip */
+    .custom-scrollbar::-webkit-scrollbar {
+      height: 6px;
+    }
+
+    .custom-scrollbar::-webkit-scrollbar-track {
+      background: transparent;
+    }
+
+    .custom-scrollbar::-webkit-scrollbar-thumb {
+      background: rgba(148, 163, 184, 0.35);
+      border-radius: 9999px;
+    }
+
+    .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+      background: rgba(148, 163, 184, 0.55);
+    }
+  </style>
+</head>
+
+<body
+  class="min-h-screen flex flex-col justify-between bg-slate-50 text-slate-900 dark:bg-[#0b0f19] dark:text-slate-100 antialiased transition-colors duration-200 selection:bg-amber-500/30 selection:text-amber-900 dark:selection:text-amber-200">
+
+  <!-- ===================================================================== -->
+  <!-- TOP NAVIGATION BAR                                                    -->
+  <!-- ===================================================================== -->
+  <header
+    class="sticky top-0 z-40 bg-white/95 dark:bg-slate-950/90 backdrop-blur-md border-b border-slate-200 dark:border-slate-800 transition-colors">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
+
+      <!-- Row 1 Left: Brand + Mobile Action Buttons -->
+      <div class="flex items-center justify-between gap-3">
+        <a href="javascript:void(0)" onclick="resetToToday()" class="flex items-center gap-3 min-w-0 group">
+          <div
+            class="w-10 h-10 rounded-xl bg-amber-500/15 dark:bg-amber-500/10 border border-amber-500/30 flex items-center justify-center text-xl flex-shrink-0">
+            🎂
+          </div>
+          <div class="min-w-0">
+            <h1
+              class="font-heading font-extrabold text-base sm:text-lg tracking-tight text-slate-900 dark:text-white truncate group-hover:text-amber-600 dark:group-hover:text-amber-400 transition-colors">
+              Whose Birthday Is Today?
+            </h1>
+            <p class="text-[11px] text-slate-500 dark:text-slate-400 hidden sm:block">
+              Celebrity Birthdays &amp; Exact Age in Every Movie
+            </p>
+          </div>
+        </a>
+
+        <!-- Mobile-only Theme + Support Controls -->
+        <div class="flex lg:hidden items-center gap-2 flex-shrink-0">
+          <button type="button" onclick="toggleTheme()" aria-label="Toggle Light or Dark Theme"
+            class="theme-toggle-btn h-10 px-3 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-100/80 dark:bg-slate-900 text-slate-700 dark:text-slate-200 hover:bg-slate-200/70 dark:hover:bg-slate-800 text-xs font-semibold inline-flex items-center gap-1.5 transition-colors">
+            <span class="theme-icon">☀️</span>
+          </button>
+
+          <a id="supportBtnMobile" href="https://buymeacoffee.com/prashanth_ks" target="_blank"
+            rel="noopener noreferrer"
+            class="h-10 px-3.5 rounded-xl bg-[#ffdce2] hover:bg-[#ffbac6] text-[#fd3173] text-xs font-semibold inline-flex items-center gap-1.5 shadow-xs transition-colors">
+            <span>❤️</span>
+            <span>Support</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Row 2 / Desktop Right: Global Celebrity Search + Date Picker + Theme + Support -->
+      <div class="flex flex-wrap sm:flex-nowrap items-center gap-2.5">
+
+        <!-- Global Celebrity Search (e.g. Kate Winslet) -->
+        <div class="relative flex-1 sm:w-64 lg:w-72" id="globalSearchWrapper">
+          <span class="absolute inset-y-0 left-0 pl-3 flex items-center text-slate-400 pointer-events-none text-xs">
+            🔍
+          </span>
+          <input type="text" id="globalCelebSearch" autocomplete="off"
+            placeholder="Search any celebrity (e.g. Kate Winslet)..."
+            class="w-full h-10 pl-8 pr-8 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-100/70 dark:bg-slate-900 text-slate-900 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500 text-xs sm:text-sm focus:bg-white dark:focus:bg-slate-900 focus:outline-none focus:ring-2 focus:ring-amber-500/30 focus:border-amber-500 transition-all" />
+          <button type="button" id="clearGlobalSearchBtn" onclick="clearGlobalSearch()" aria-label="Clear search"
+            class="hidden absolute inset-y-0 right-0 pr-2.5 flex items-center text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 text-xs">
+            ✕
+          </button>
+
+          <!-- Autocomplete Search Dropdown -->
+          <div id="searchResultsDropdown"
+            class="hidden absolute left-0 right-0 mt-1.5 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-2xl shadow-xl overflow-hidden z-50 max-h-80 overflow-y-auto">
+          </div>
+        </div>
+
+        <!-- Date Picker + Today Button -->
+        <div class="flex items-center gap-1.5 flex-shrink-0">
+          <input type="date" id="dateSelector" aria-label="Choose birthday date"
+            class="h-10 bg-slate-100/70 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-900 dark:text-slate-100 text-xs sm:text-sm rounded-xl px-2.5 sm:px-3 focus:bg-white dark:focus:bg-slate-900 focus:outline-none focus:ring-2 focus:ring-amber-500/30 focus:border-amber-500 transition-all" />
+          <button type="button" id="todayBtn"
+            class="h-10 px-3 rounded-xl bg-amber-500/15 text-amber-700 dark:text-amber-300 border border-amber-500/30 hover:bg-amber-500/25 text-xs font-semibold transition-colors">
+            Today
+          </button>
+        </div>
+
+        <!-- Desktop Theme Toggle + Support Button -->
+        <div
+          class="hidden lg:flex items-center gap-2 flex-shrink-0 pl-1 border-l border-slate-200 dark:border-slate-800">
+          <button type="button" onclick="toggleTheme()" aria-label="Toggle Light or Dark Theme"
+            class="theme-toggle-btn h-10 px-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-100/80 dark:bg-slate-900 text-slate-700 dark:text-slate-200 hover:bg-slate-200/70 dark:hover:bg-slate-800 text-xs font-semibold inline-flex items-center gap-1.5 transition-colors">
+            <span class="theme-icon">☀️</span>
+            <span class="theme-label">Light</span>
+          </button>
+
+          <a id="supportBtnDesktop" href="https://buymeacoffee.com/prashanth_ks" target="_blank"
+            rel="noopener noreferrer"
+            class="h-10 px-4 rounded-xl bg-[#ffdce2] hover:bg-[#ffbac6] text-[#fd3173] text-xs font-semibold inline-flex items-center gap-1.5 shadow-xs transition-colors">
+            <span>❤️</span>
+            <span>Support</span>
+          </a>
+        </div>
+
+      </div>
+    </div>
+  </header>
+
+  <!-- ===================================================================== -->
+  <!-- MAIN CONTENT                                                          -->
+  <!-- ===================================================================== -->
+  <main class="flex-1 w-full max-w-6xl mx-auto px-4 sm:px-6 py-6 sm:py-8 space-y-6">
+
+    <!-- Celebrity Strip Section -->
+    <section
+      class="bg-white dark:bg-slate-900/60 border border-slate-200/90 dark:border-slate-800 rounded-3xl p-4 sm:p-6 shadow-xs space-y-4 transition-colors">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div class="flex items-center gap-2.5 flex-wrap">
+          <h2 id="activeDateHeading"
+            class="font-heading font-extrabold text-lg sm:text-xl text-slate-900 dark:text-white">
+            Born Today
+          </h2>
+          <span id="dataSourceBadge"
+            class="hidden text-[11px] font-medium px-2.5 py-0.5 rounded-full bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 border border-emerald-500/20">
+            Wikidata + TMDB
+          </span>
+        </div>
+
+        <div class="flex items-center gap-2">
+          <!-- Filter within currently loaded birthday list -->
+          <input type="text" id="celebFilterInput" placeholder="Filter this birthday list..."
+            class="h-9 bg-slate-100/80 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-slate-800 dark:text-slate-200 placeholder-slate-400 text-xs rounded-xl px-3 focus:bg-white dark:focus:bg-slate-900 focus:outline-none focus:border-amber-500 w-44 sm:w-52 transition-all" />
+          <span id="celebCountBadge"
+            class="h-9 inline-flex items-center text-xs font-medium text-slate-600 dark:text-slate-400 bg-slate-100 dark:bg-slate-950 px-3 rounded-xl border border-slate-200 dark:border-slate-800 flex-shrink-0">
+            Loading...
+          </span>
+        </div>
+      </div>
+
+      <!-- Loading Skeletons -->
+      <div id="celebStripLoading" class="flex gap-3.5 overflow-x-auto pb-2">
+        <div
+          class="w-36 sm:w-40 h-52 rounded-2xl bg-slate-100 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-800 animate-pulse flex-shrink-0">
+        </div>
+        <div
+          class="w-36 sm:w-40 h-52 rounded-2xl bg-slate-100 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-800 animate-pulse flex-shrink-0">
+        </div>
+        <div
+          class="w-36 sm:w-40 h-52 rounded-2xl bg-slate-100 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-800 animate-pulse flex-shrink-0">
+        </div>
+        <div
+          class="w-36 sm:w-40 h-52 rounded-2xl bg-slate-100 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-800 animate-pulse flex-shrink-0">
+        </div>
+        <div
+          class="w-36 sm:w-40 h-52 rounded-2xl bg-slate-100 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-800 animate-pulse flex-shrink-0">
+        </div>
+        <div
+          class="w-36 sm:w-40 h-52 rounded-2xl bg-slate-100 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-800 animate-pulse flex-shrink-0">
+        </div>
+      </div>
+
+      <!-- Error Alert -->
+      <div id="globalErrorBox"
+        class="hidden p-4 rounded-2xl bg-rose-50 dark:bg-rose-950/50 border border-rose-200 dark:border-rose-800 text-rose-700 dark:text-rose-200 text-sm">
+      </div>
+
+      <!-- Horizontal Celebrity Cards -->
+      <div id="celebStrip" class="hidden flex gap-3.5 overflow-x-auto pb-2 custom-scrollbar"></div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- SELECTED CELEBRITY WORKSPACE (2 TABS: PERSONAL DETAILS | MOVIES)    -->
+    <!-- =================================================================== -->
+    <section id="workspaceCard"
+      class="hidden bg-white dark:bg-slate-900/80 border border-slate-200/90 dark:border-slate-800 rounded-3xl overflow-hidden shadow-sm dark:shadow-2xl transition-colors">
+
+      <!-- Tab Bar -->
+      <div
+        class="flex flex-wrap items-center justify-between gap-3 px-5 sm:px-8 pt-3 border-b border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-900">
+        <div class="flex gap-2" role="tablist">
+          <button type="button" id="tabBtnPersonal" role="tab" aria-selected="true" onclick="switchTab('personal')"
+            class="px-4 py-3 text-sm font-semibold border-b-2 border-amber-500 text-amber-700 dark:text-amber-300 transition-all">
+            👤 Personal Details
+          </button>
+          <button type="button" id="tabBtnMovies" role="tab" aria-selected="false" onclick="switchTab('movies')"
+            class="px-4 py-3 text-sm font-semibold border-b-2 border-transparent text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200 transition-all flex items-center gap-2">
+            <span>🎬 Movies</span>
+            <span id="movieCountPill"
+              class="px-2 py-0.5 text-[11px] font-bold rounded-full bg-slate-200/80 dark:bg-slate-800 text-slate-700 dark:text-slate-300">0</span>
+          </button>
+        </div>
+
+        <div id="selectedCelebMiniName" class="text-xs font-semibold text-slate-500 dark:text-slate-400 pb-2 sm:pb-0">
+        </div>
+      </div>
+
+      <!-- TAB 1: PERSONAL DETAILS -->
+      <div id="panelPersonal" class="p-5 sm:p-8">
+        <div id="personalLoading" class="py-12 text-center text-slate-500 dark:text-slate-400 text-sm">
+          Loading personal profile...
+        </div>
+
+        <div id="personalContent" class="hidden grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8">
+          <!-- Left Column: Portrait & Quick Stats -->
+          <div class="space-y-4">
+            <div
+              class="aspect-[3/4] w-full max-w-[260px] mx-auto md:max-w-none rounded-2xl overflow-hidden bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 shadow-sm">
+              <img id="detailPhoto" src="" alt="" class="w-full h-full object-cover" />
+            </div>
+
+            <div
+              class="bg-slate-50 dark:bg-slate-950/80 rounded-2xl p-4 border border-slate-200/80 dark:border-slate-800 space-y-2.5 text-xs sm:text-sm">
+              <div class="flex justify-between gap-2">
+                <span class="text-slate-500 dark:text-slate-400">Born:</span>
+                <span id="detailBirthday" class="font-semibold text-slate-900 dark:text-slate-100 text-right">—</span>
+              </div>
+              <div class="flex justify-between gap-2">
+                <span class="text-slate-500 dark:text-slate-400">Age:</span>
+                <span id="detailAge" class="font-bold text-amber-600 dark:text-amber-400 text-right">—</span>
+              </div>
+              <div class="flex justify-between gap-2">
+                <span class="text-slate-500 dark:text-slate-400">Known For:</span>
+                <span id="detailDept" class="font-medium text-slate-800 dark:text-slate-200 text-right">—</span>
+              </div>
+              <div class="pt-2.5 border-t border-slate-200/80 dark:border-slate-800">
+                <span class="text-slate-500 dark:text-slate-400 block text-xs mb-0.5">Birthplace:</span>
+                <span id="detailBirthplace" class="text-slate-800 dark:text-slate-200 font-medium">—</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Column: Name & Biography -->
+          <div class="md:col-span-2 space-y-4">
+            <div>
+              <span id="spotlightBadge"
+                class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-500/10 border border-amber-500/25 text-amber-700 dark:text-amber-300 text-xs font-semibold mb-2">
+                🎉 Birthday Spotlight
+              </span>
+              <h2 id="detailName"
+                class="font-heading font-extrabold text-2xl sm:text-3xl text-slate-900 dark:text-white tracking-tight">
+              </h2>
+            </div>
+
+            <div class="space-y-2.5">
+              <h3 class="text-xs font-bold uppercase tracking-wider text-slate-400 dark:text-slate-500">Biography</h3>
+              <p id="detailBio"
+                class="text-sm sm:text-[15px] leading-relaxed text-slate-600 dark:text-slate-300 whitespace-pre-line">
+              </p>
+            </div>
+
+            <div class="pt-4">
+              <button type="button" onclick="switchTab('movies')"
+                class="h-11 inline-flex items-center gap-2 px-5 rounded-xl bg-amber-500 hover:bg-amber-600 text-white dark:text-slate-950 font-heading font-bold text-sm transition-colors shadow-xs">
+                <span>See Movies &amp; Age in Each Film</span>
+                <span>&rarr;</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 2: MOVIES & AGE DURING MOVIE -->
+      <div id="panelMovies" class="hidden p-5 sm:p-8 space-y-5">
+        <!-- Controls Bar -->
+        <div
+          class="flex flex-col lg:flex-row lg:items-center justify-between gap-3.5 bg-slate-50 dark:bg-slate-950/70 p-4 rounded-2xl border border-slate-200/80 dark:border-slate-800">
+          <div>
+            <h3 class="font-heading font-bold text-base text-slate-900 dark:text-white">
+              Filmography &amp; Age Calculator
+            </h3>
+            <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
+              Exact age calculated from <span id="calcBirthdateLabel"
+                class="text-slate-800 dark:text-slate-200 font-semibold">birthdate</span> to each movie's release date.
+            </p>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2">
+            <!-- Search Movies Filter -->
+            <input type="text" id="movieSearchInput" placeholder="Filter movies..."
+              class="h-9 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-900 dark:text-slate-200 text-xs rounded-xl px-3 focus:outline-none focus:border-amber-500 w-36 sm:w-44" />
+
+            <!-- Filming Age Toggle -->
+            <label
+              class="h-9 inline-flex items-center gap-2 px-3 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-xs text-slate-700 dark:text-slate-300 cursor-pointer select-none">
+              <input type="checkbox" id="showFilmingAgeToggle" class="accent-amber-500 rounded" />
+              <span>Est. filming age (-1 yr)</span>
+            </label>
+
+            <!-- Sort Selector -->
+            <select id="movieSortSelect"
+              class="h-9 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-slate-200 text-xs rounded-xl px-3 focus:outline-none focus:border-amber-500">
+              <option value="newest">Newest First</option>
+              <option value="oldest">Oldest First (Youngest Age)</option>
+              <option value="popular">Most Popular</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Movies Grid -->
+        <div id="moviesGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- AEO / GEO: ABOUT & FREQUENTLY ASKED QUESTIONS                       -->
+    <!-- =================================================================== -->
+    <section aria-labelledby="faqHeading"
+      class="bg-white dark:bg-slate-900/60 border border-slate-200/90 dark:border-slate-800 rounded-3xl p-5 sm:p-7 shadow-xs space-y-4 transition-colors">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+        <div>
+          <h2 id="faqHeading" class="font-heading font-extrabold text-base sm:text-lg text-slate-900 dark:text-white">
+            About &amp; Frequently Asked Questions
+          </h2>
+          <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
+            How celebrity birthdays and exact movie release ages are calculated.
+          </p>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5 text-xs sm:text-sm">
+        <article
+          class="bg-slate-50 dark:bg-slate-950/70 border border-slate-200/80 dark:border-slate-800 rounded-2xl p-4 space-y-1.5">
+          <h3 class="font-heading font-bold text-slate-900 dark:text-white">
+            How do I find out which celebrities have a birthday today?
+          </h3>
+          <p class="text-slate-600 dark:text-slate-300 leading-relaxed">
+            The app automatically loads notable actors and directors born on today's date. Use the date picker or search
+            bar in the navigation bar to explore any date or celebrity by name.
+          </p>
+        </article>
+
+        <article
+          class="bg-slate-50 dark:bg-slate-950/70 border border-slate-200/80 dark:border-slate-800 rounded-2xl p-4 space-y-1.5">
+          <h3 class="font-heading font-bold text-slate-900 dark:text-white">
+            How is an actor's age in each movie calculated?
+          </h3>
+          <p class="text-slate-600 dark:text-slate-300 leading-relaxed">
+            The calculator compares the celebrity's exact birth date against each movie's official release date,
+            accounting for exact calendar months and days.
+          </p>
+        </article>
+
+        <article
+          class="bg-slate-50 dark:bg-slate-950/70 border border-slate-200/80 dark:border-slate-800 rounded-2xl p-4 space-y-1.5">
+          <h3 class="font-heading font-bold text-slate-900 dark:text-white">
+            Can I check how old a celebrity was during filming?
+          </h3>
+          <p class="text-slate-600 dark:text-slate-300 leading-relaxed">
+            Yes. Open the Movies tab and turn on <strong>Est. filming age (-1 yr)</strong> to estimate their age during
+            principal photography before theatrical release.
+          </p>
+        </article>
+
+        <article
+          class="bg-slate-50 dark:bg-slate-950/70 border border-slate-200/80 dark:border-slate-800 rounded-2xl p-4 space-y-1.5">
+          <h3 class="font-heading font-bold text-slate-900 dark:text-white">
+            Where does the birthday and filmography data come from?
+          </h3>
+          <p class="text-slate-600 dark:text-slate-300 leading-relaxed">
+            Daily birthday rosters are powered by Wikidata SPARQL and Wikipedia's On This Day feed, while biographies,
+            portraits, and movie credits come from TMDB.
+          </p>
+        </article>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ===================================================================== -->
+  <!-- FOOTER                                                                -->
+  <!-- ===================================================================== -->
+  <footer
+    class="border-t border-slate-200 dark:border-slate-800/80 bg-white dark:bg-slate-950 py-6 mt-10 transition-colors">
+    <div
+      class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500">
+      <div class="flex items-center gap-3">
+        <p>Whose Birthday Is Today?</p>
+        <span>&bull;</span>
+        <a id="footerSupportLink" href="https://buymeacoffee.com/prashanth_ks" target="_blank" rel="noopener noreferrer"
+          class="text-rose-600 dark:text-rose-400 font-semibold hover:underline">
+          ❤️ Support This Project
+        </a>
+      </div>
+      <p class="text-center sm:text-right">
+        Birthdays via Wikidata &amp; Wikipedia &bull; Filmography &amp; posters provided by
+        <a href="https://www.themoviedb.org/" target="_blank" rel="noopener noreferrer"
+          class="text-amber-600 dark:text-amber-400 font-medium hover:underline">TMDB</a>.
+      </p>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      // =========================================================================
+      // 1. EASY CONFIGURATION (Update your Donation / Support URL right here)
+      // =========================================================================
+      const DONATION_URL = "https://buymeacoffee.com/prashanth_ks"; // <-- Replace with your actual Buy Me a Coffee / Ko-fi / Support URL
+
+      const TMDB_READ_TOKEN = "eyJhbGciOiJIUzI1NiJ9.eyJhdWQiOiJmMTZlYTMwMzI2OTNmYjFiYzlmYzA5OGQxNWQwYzZkMSIsIm5iZiI6MTc5NjE4ODc4NS4xMjQsInN1YiI6IjZiMGZhYTcxMDNiODlmZGRlOGZlNDRjNiIsInNjb3BlcyI6WyJhcGlfcmVhZCJdLCJ2ZXJzaW9uIjoxfQ.pi_t4J5FbDwMcAH5V5q4uDPLcJvZkJvmqVYn14DTB0Y";
+      const TMDB_API_KEY = "f16ea3032693fb1bc9fc098d15d0c6d1";
+
+      // Wire Donation URL across all Support buttons
+      ["supportBtnMobile", "supportBtnDesktop", "footerSupportLink"].forEach((id) => {
+        const el = document.getElementById(id);
+        if (el) el.href = DONATION_URL;
+      });
+
+      // =========================================================================
+      // 2. THEME MANAGEMENT (Light & Dark Mode)
+      // =========================================================================
+      const THEME_STORAGE_KEY = "wbit_theme_v1";
+
+      function applyTheme(theme) {
+        const html = document.documentElement;
+        if (theme === "dark") {
+          html.classList.add("dark");
+        } else {
+          html.classList.remove("dark");
+        }
+        document.querySelectorAll(".theme-icon").forEach((el) => {
+          el.textContent = theme === "dark" ? "☀️" : "🌙";
+        });
+        document.querySelectorAll(".theme-label").forEach((el) => {
+          el.textContent = theme === "dark" ? "Light" : "Dark";
+        });
+      }
+
+      window.toggleTheme = function () {
+        const isDark = document.documentElement.classList.contains("dark");
+        const nextTheme = isDark ? "light" : "dark";
+        localStorage.setItem(THEME_STORAGE_KEY, nextTheme);
+        applyTheme(nextTheme);
+      };
+
+      // Initialize saved theme (defaults to dark)
+      applyTheme(localStorage.getItem(THEME_STORAGE_KEY) || "dark");
+
+      // =========================================================================
+      // 3. CONSTANTS & APP STATE
+      // =========================================================================
+      const IMG_BASE = "https://image.tmdb.org/t/p";
+      const PLACEHOLDER_AVATAR =
+        "data:image/svg+xml;utf8," +
+        encodeURIComponent(
+          `<svg xmlns="http://www.w3.org/2000/svg" width="300" height="400" viewBox="0 0 300 400"><rect width="300" height="400" fill="#1e293b"/><text x="50%" y="50%" dominant-baseline="middle" text-anchor="middle" fill="#94a3b8" font-family="sans-serif" font-size="18">No Photo</text></svg>`
+        );
+      const PLACEHOLDER_POSTER =
+        "data:image/svg+xml;utf8," +
+        encodeURIComponent(
+          `<svg xmlns="http://www.w3.org/2000/svg" width="300" height="450" viewBox="0 0 300 450"><rect width="300" height="450" fill="#0f172a"/><text x="50%" y="50%" dominant-baseline="middle" text-anchor="middle" fill="#64748b" font-family="sans-serif" font-size="16">No Poster</text></svg>`
+        );
+
+      let celebrities = [];
+      let selectedPersonId = null;
+      let currentPersonDetails = null;
+      const personCache = new Map();
+      let searchDebounceTimer = null;
+
+      // DOM References
+      const dateSelector = document.getElementById("dateSelector");
+      const todayBtn = document.getElementById("todayBtn");
+      const activeDateHeading = document.getElementById("activeDateHeading");
+      const dataSourceBadge = document.getElementById("dataSourceBadge");
+      const celebCountBadge = document.getElementById("celebCountBadge");
+      const celebFilterInput = document.getElementById("celebFilterInput");
+      const celebStripLoading = document.getElementById("celebStripLoading");
+      const celebStrip = document.getElementById("celebStrip");
+      const globalErrorBox = document.getElementById("globalErrorBox");
+      const workspaceCard = document.getElementById("workspaceCard");
+      const globalSearchInput = document.getElementById("globalCelebSearch");
+      const clearSearchBtn = document.getElementById("clearGlobalSearchBtn");
+      const searchDropdown = document.getElementById("searchResultsDropdown");
+
+      // =========================================================================
+      // 4. API & DATE UTILITIES
+      // =========================================================================
+      async function tmdbFetch(endpoint) {
+        const separator = endpoint.includes("?") ? "&" : "?";
+        const url = `https://api.themoviedb.org/3${endpoint}${separator}api_key=${TMDB_API_KEY}&language=en-US`;
+        const res = await fetch(url, {
+          headers: {
+            Authorization: `Bearer ${TMDB_READ_TOKEN}`,
+            Accept: "application/json"
+          }
+        });
+        if (!res.ok) {
+          throw new Error(`TMDB API Error (${res.status})`);
+        }
+        return res.json();
+      }
+
+      function calculateExactAge(birthDateStr, targetDateStr) {
+        if (!birthDateStr || !targetDateStr) return null;
+        const birth = new Date(birthDateStr + "T00:00:00");
+        const target = new Date(targetDateStr + "T00:00:00");
+        if (isNaN(birth.getTime()) || isNaN(target.getTime())) return null;
+
+        let age = target.getFullYear() - birth.getFullYear();
+        const monthDiff = target.getMonth() - birth.getMonth();
+        if (monthDiff < 0 || (monthDiff === 0 && target.getDate() < birth.getDate())) {
+          age--;
+        }
+        return age;
+      }
+
+      function formatPrettyDate(dateStr) {
+        if (!dateStr) return "Unknown";
+        const d = new Date(dateStr + "T00:00:00");
+        if (isNaN(d.getTime())) return dateStr;
+        return d.toLocaleDateString("en-US", {
+          month: "long",
+          day: "numeric",
+          year: "numeric"
+        });
+      }
+
+      function escapeHtml(str) {
+        return String(str || "")
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
+      }
+
+      // =========================================================================
+      // 5. GLOBAL CELEBRITY SEARCH (Search "Kate Winslet" -> Load Full Profile)
+      // =========================================================================
+      globalSearchInput.addEventListener("input", () => {
+        const query = globalSearchInput.value.trim();
+        clearSearchBtn.classList.toggle("hidden", query.length === 0);
+
+        clearTimeout(searchDebounceTimer);
+        if (query.length < 2) {
+          searchDropdown.classList.add("hidden");
+          return;
+        }
+
+        searchDebounceTimer = setTimeout(async () => {
+          try {
+            searchDropdown.innerHTML = `<div class="p-3.5 text-xs text-slate-500 dark:text-slate-400">Searching TMDB...</div>`;
+            searchDropdown.classList.remove("hidden");
+
+            const data = await tmdbFetch(`/search/person?query=${encodeURIComponent(query)}`);
+            const results = (data.results || []).slice(0, 8);
+
+            if (results.length === 0) {
+              searchDropdown.innerHTML = `<div class="p-3.5 text-xs text-slate-500 dark:text-slate-400">No celebrities found for "${escapeHtml(query)}".</div>`;
+              return;
+            }
+
+            searchDropdown.innerHTML = results
+              .map((person) => {
+                const avatar = person.profile_path ? `${IMG_BASE}/w92${person.profile_path}` : PLACEHOLDER_AVATAR;
+                const knownTitles = (person.known_for || [])
+                  .slice(0, 2)
+                  .map((k) => k.title || k.name)
+                  .filter(Boolean)
+                  .join(", ");
+                return `
+                  <button
+                    type="button"
+                    onclick="openSearchedCelebrity(${person.id})"
+                    class="w-full px-3.5 py-2.5 flex items-center gap-3 text-left hover:bg-slate-100 dark:hover:bg-slate-800/80 border-b border-slate-100 dark:border-slate-800/70 last:border-none transition-colors"
+                  >
+                    <img src="${avatar}" alt="${escapeHtml(person.name)}" class="w-9 h-11 rounded-lg object-cover bg-slate-200 dark:bg-slate-800 flex-shrink-0" />
+                    <div class="min-w-0 flex-1">
+                      <p class="font-heading font-bold text-xs sm:text-sm text-slate-900 dark:text-white truncate">${escapeHtml(person.name)}</p>
+                      <p class="text-[11px] text-slate-500 dark:text-slate-400 truncate">
+                        ${escapeHtml(person.known_for_department || "Acting")}${knownTitles ? ` &bull; ${escapeHtml(knownTitles)}` : ""}
+                      </p>
+                    </div>
+                  </button>
+                `;
+              })
+              .join("");
+          } catch (err) {
+            searchDropdown.innerHTML = `<div class="p-3.5 text-xs text-rose-500">Search error: ${escapeHtml(err.message)}</div>`;
+          }
+        }, 300);
+      });
+
+      window.clearGlobalSearch = function () {
+        globalSearchInput.value = "";
+        clearSearchBtn.classList.add("hidden");
+        searchDropdown.classList.add("hidden");
+      };
+
+      // Close search dropdown when clicking outside
+      document.addEventListener("click", (e) => {
+        if (!document.getElementById("globalSearchWrapper").contains(e.target)) {
+          searchDropdown.classList.add("hidden");
+        }
+      });
+
+      // Open a searched celebrity, sync their birthday date & highlight them
+      window.openSearchedCelebrity = async function (personId) {
+        searchDropdown.classList.add("hidden");
+        workspaceCard.classList.remove("hidden");
+        document.getElementById("personalLoading").classList.remove("hidden");
+        document.getElementById("personalContent").classList.add("hidden");
+
+        try {
+          let person;
+          if (personCache.has(personId)) {
+            person = personCache.get(personId);
+          } else {
+            person = await tmdbFetch(`/person/${personId}?append_to_response=movie_credits`);
+            personCache.set(personId, person);
+          }
+
+          globalSearchInput.value = person.name;
+          clearSearchBtn.classList.remove("hidden");
+
+          // If they have a birthday, load that birthday date so they appear in the strip with their birthday twins!
+          if (person.birthday && /^\d{4}-\d{2}-\d{2}$/.test(person.birthday)) {
+            const [, mmStr, ddStr] = person.birthday.split("-");
+            const currentYear = new Date().getFullYear();
+            dateSelector.value = `${currentYear}-${mmStr}-${ddStr}`;
+            await loadBirthdaysForDate(parseInt(mmStr, 10), parseInt(ddStr, 10), person);
+          } else {
+            // If TMDB has no birthday listed, show their profile directly
+            selectedPersonId = person.id;
+            currentPersonDetails = person;
+            populatePersonalTab(person);
+            populateMoviesTab(person);
+          }
+        } catch (err) {
+          document.getElementById("personalLoading").textContent = err.message;
+        }
+      };
+
+      // =========================================================================
+      // 6. WIKIDATA + WIKIPEDIA + TMDB BIRTHDAY FETCHING (Includes Amanda Crew!)
+      // =========================================================================
+      async function fetchFromWikidata(month, day) {
+        const controller = new AbortController();
+        const timer = setTimeout(() => controller.abort(), 10000);
+
+        // Covers Stage/Screen Actors (Q33999), Film Actors (Q10800557), TV Actors (Q10798782), Voice Actors (Q2405480), Directors (Q2526255)
+        // Limit raised to 60 so stars like Amanda Crew (June 5) are never cut off
+        const sparql = `
+          SELECT ?tmdbId (MAX(?sl) AS ?sitelinks) WHERE {
+            VALUES ?occ { wd:Q33999 wd:Q10800557 wd:Q10798782 wd:Q2526255 }
+            ?person wdt:P31 wd:Q5;
+                    wdt:P106 ?occ;
+                    wdt:P569 ?birthDate;
+                    wdt:P4985 ?tmdbId;
+                    wikibase:sitelinks ?sl.
+            FILTER(MONTH(?birthDate) = ${month} && DAY(?birthDate) = ${day})
+          }
+          GROUP BY ?tmdbId
+          ORDER BY DESC(?sitelinks)
+          LIMIT 60
+        `;
+
+        const res = await fetch(
+          `https://query.wikidata.org/sparql?format=json&query=${encodeURIComponent(sparql)}`,
+          {
+            signal: controller.signal,
+            headers: { Accept: "application/sparql-results+json" }
+          }
+        );
+        clearTimeout(timer);
+
+        if (!res.ok) throw new Error(`Wikidata status ${res.status}`);
+
+        const data = await res.json();
+        const rows = data.results?.bindings || [];
+        return rows
+          .map((r) => ({
+            tmdbId: r.tmdbId?.value,
+            sitelinks: parseInt(r.sitelinks?.value || "0", 10)
+          }))
+          .filter((item) => item.tmdbId);
+      }
+
+      async function fetchFromWikipediaOnThisDay(month, day) {
+        const mm = String(month).padStart(2, "0");
+        const dd = String(day).padStart(2, "0");
+        const expectedSuffix = `-${mm}-${dd}`;
+
+        const wikiRes = await fetch(
+          `https://en.wikipedia.org/api/rest_v1/feed/onthisday/births/${mm}/${dd}`
+        );
+        if (!wikiRes.ok) return [];
+        const wikiData = await wikiRes.json();
+
+        const entertainers = (wikiData.births || []).filter((b) =>
+          /actor|actress|director|filmmaker|comedian|singer|entertainer|producer/i.test(b.text || "")
+        );
+
+        const profiles = await Promise.all(
+          entertainers.slice(0, 40).map(async (item) => {
+            try {
+              const name = item.pages?.[0]?.normalizedtitle || item.text.split(",")[0].trim();
+              const searchData = await tmdbFetch(`/search/person?query=${encodeURIComponent(name)}`);
+              const best = (searchData.results || [])[0];
+              if (!best) return null;
+              const profile = await tmdbFetch(`/person/${best.id}`);
+              if (!profile.birthday || !profile.birthday.endsWith(expectedSuffix)) return null;
+              profile._sitelinks = 35;
+              return profile;
+            } catch (_) {
+              return null;
+            }
+          })
+        );
+
+        return profiles.filter(Boolean);
+      }
+
+      async function fetchCelebritiesForDate(month, day) {
+        const mm = String(month).padStart(2, "0");
+        const dd = String(day).padStart(2, "0");
+        const expectedSuffix = `-${mm}-${dd}`;
+
+        let profiles = [];
+        let sourceLabel = "Wikidata + TMDB";
+
+        try {
+          const wikiCandidates = await fetchFromWikidata(month, day);
+          // Batch in chunks of 20 so TMDB rate limits are respected smoothly
+          for (let i = 0; i < wikiCandidates.length; i += 20) {
+            const batch = wikiCandidates.slice(i, i + 20);
+            const fetched = await Promise.all(
+              batch.map(async (c) => {
+                try {
+                  const p = await tmdbFetch(`/person/${c.tmdbId}`);
+                  if (!p.birthday || !p.birthday.endsWith(expectedSuffix)) return null;
+                  p._sitelinks = c.sitelinks;
+                  return p;
+                } catch (_) {
+                  return null;
+                }
+              })
+            );
+            profiles.push(...fetched.filter(Boolean));
+          }
+        } catch (err) {
+          console.warn("Wikidata primary failed, switching to Wikipedia feed:", err);
+        }
+
+        // Always merge Wikipedia On This Day births if results are sparse
+        if (profiles.length < 15) {
+          const fallbackProfiles = await fetchFromWikipediaOnThisDay(month, day);
+          profiles = [...profiles, ...fallbackProfiles];
+          sourceLabel = "Wikidata + Wikipedia + TMDB";
+        }
+
+        const uniqueMap = new Map();
+        for (const p of profiles) {
+          if (p && !uniqueMap.has(p.id)) {
+            uniqueMap.set(p.id, p);
+          }
+        }
+
+        const sorted = Array.from(uniqueMap.values()).sort((a, b) => {
+          const scoreA = (a._sitelinks || 0) * 2 + (a.popularity || 0);
+          const scoreB = (b._sitelinks || 0) * 2 + (b.popularity || 0);
+          return scoreB - scoreA;
+        });
+
+        return { list: sorted, sourceLabel };
+      }
+
+      // =========================================================================
+      // 7. LOAD & RENDER BIRTHDAY CELEBRITIES
+      // =========================================================================
+      async function loadBirthdaysForDate(month, day, forcedPerson = null) {
+        const monthName = new Date(2000, month - 1, day).toLocaleDateString("en-US", {
+          month: "long",
+          day: "numeric"
+        });
+        activeDateHeading.textContent = `Born on ${monthName}`;
+        celebCountBadge.textContent = "Searching...";
+        dataSourceBadge.classList.add("hidden");
+        celebStrip.classList.add("hidden");
+        celebStripLoading.classList.remove("hidden");
+        globalErrorBox.classList.add("hidden");
+        if (!forcedPerson) workspaceCard.classList.add("hidden");
+        celebFilterInput.value = "";
+
+        const cacheKey = `wbit_v3_${month}_${day}`;
+        const cached = localStorage.getItem(cacheKey);
+
+        try {
+          let list;
+          let sourceLabel = "Wikidata + TMDB";
+
+          if (cached) {
+            const parsed = JSON.parse(cached);
+            list = parsed.list || parsed;
+            sourceLabel = parsed.sourceLabel || sourceLabel;
+          } else {
+            const result = await fetchCelebritiesForDate(month, day);
+            list = result.list;
+            sourceLabel = result.sourceLabel;
+            if (list.length > 0) {
+              try {
+                localStorage.setItem(cacheKey, JSON.stringify({ list, sourceLabel }));
+              } catch (_) { }
+            }
+          }
+
+          // If navigated via global search (e.g. Kate Winslet), ensure she is at the front of the list
+          if (forcedPerson) {
+            const exists = list.some((c) => c.id === forcedPerson.id);
+            if (!exists) {
+              list = [forcedPerson, ...list];
+            } else {
+              list = [
+                list.find((c) => c.id === forcedPerson.id),
+                ...list.filter((c) => c.id !== forcedPerson.id)
+              ];
+            }
+          }
+
+          celebrities = list;
+          celebStripLoading.classList.add("hidden");
+
+          if (celebrities.length === 0) {
+            celebCountBadge.textContent = "0 found";
+            globalErrorBox.textContent = `No featured movie celebrities found for ${monthName}. Try picking another date!`;
+            globalErrorBox.classList.remove("hidden");
+            return;
+          }
+
+          dataSourceBadge.textContent = sourceLabel;
+          dataSourceBadge.classList.remove("hidden");
+          celebCountBadge.textContent = `${celebrities.length} celebrities`;
+          renderCelebrityStrip();
+
+          const targetId = forcedPerson ? forcedPerson.id : celebrities[0].id;
+          selectCelebrity(targetId);
+        } catch (err) {
+          celebStripLoading.classList.add("hidden");
+          celebCountBadge.textContent = "Error";
+          globalErrorBox.textContent = err.message || "Something went wrong loading birthdays.";
+          globalErrorBox.classList.remove("hidden");
+        }
+      }
+
+      function renderCelebrityStrip() {
+        const filterText = celebFilterInput.value.trim().toLowerCase();
+        const filtered = filterText
+          ? celebrities.filter((c) => (c.name || "").toLowerCase().includes(filterText))
+          : celebrities;
+
+        if (filtered.length === 0) {
+          celebStrip.innerHTML = `<p class="text-xs text-slate-500 dark:text-slate-400 py-4 px-2">No celebrity matching "${escapeHtml(filterText)}" in this birthday list. Use the top search bar to search all celebrities worldwide!</p>`;
+          celebStrip.classList.remove("hidden");
+          return;
+        }
+
+        celebStrip.innerHTML = filtered
+          .map((c) => {
+            const isSelected = c.id === selectedPersonId;
+            const photoUrl = c.profile_path ? `${IMG_BASE}/w300${c.profile_path}` : PLACEHOLDER_AVATAR;
+            const birthYear = c.birthday ? c.birthday.slice(0, 4) : "";
+            return `
+              <button
+                type="button"
+                onclick="selectCelebrity(${c.id})"
+                class="w-36 sm:w-40 flex-shrink-0 text-left rounded-2xl overflow-hidden border transition-all ${isSelected
+                ? "border-amber-500 bg-amber-50/60 dark:bg-slate-800 ring-2 ring-amber-500/30"
+                : "border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-950/60 hover:border-slate-300 dark:hover:border-slate-700"
+              }"
+              >
+                <div class="aspect-[3/4] w-full bg-slate-200 dark:bg-slate-800 overflow-hidden">
+                  <img src="${photoUrl}" alt="${escapeHtml(c.name)}" class="w-full h-full object-cover" loading="lazy" />
+                </div>
+                <div class="p-2.5">
+                  <p class="font-heading font-bold text-xs sm:text-sm text-slate-900 dark:text-white truncate">${escapeHtml(c.name)}</p>
+                  <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">Born ${escapeHtml(birthYear)}</p>
+                </div>
+              </button>
+            `;
+          })
+          .join("");
+        celebStrip.classList.remove("hidden");
+      }
+
+      window.selectCelebrity = async function (personId) {
+        selectedPersonId = personId;
+        renderCelebrityStrip();
+
+        workspaceCard.classList.remove("hidden");
+        document.getElementById("personalLoading").classList.remove("hidden");
+        document.getElementById("personalContent").classList.add("hidden");
+
+        try {
+          let person;
+          if (personCache.has(personId)) {
+            person = personCache.get(personId);
+          } else {
+            person = await tmdbFetch(`/person/${personId}?append_to_response=movie_credits`);
+            personCache.set(personId, person);
+          }
+
+          currentPersonDetails = person;
+          populatePersonalTab(person);
+          populateMoviesTab(person);
+        } catch (err) {
+          document.getElementById("personalLoading").textContent = err.message;
+        }
+      };
+
+      function populatePersonalTab(p) {
+        const todayStr = new Date().toISOString().slice(0, 10);
+        const photoUrl = p.profile_path ? `${IMG_BASE}/w500${p.profile_path}` : PLACEHOLDER_AVATAR;
+
+        document.getElementById("detailPhoto").src = photoUrl;
+        document.getElementById("detailPhoto").alt = p.name;
+        document.getElementById("detailName").textContent = p.name;
+        document.getElementById("selectedCelebMiniName").textContent = p.name;
+        document.getElementById("detailBirthday").textContent = formatPrettyDate(p.birthday);
+        document.getElementById("calcBirthdateLabel").textContent = formatPrettyDate(p.birthday);
+        document.getElementById("detailDept").textContent = p.known_for_department || "Acting";
+        document.getElementById("detailBirthplace").textContent = p.place_of_birth || "Not listed";
+        document.getElementById("detailBio").textContent =
+          p.biography && p.biography.trim().length > 0
+            ? p.biography
+            : `No English biography available on TMDB for ${p.name}. Switch to the Movies tab to explore their filmography and exact age in every movie.`;
+
+        if (p.deathday) {
+          const ageAtDeath = calculateExactAge(p.birthday, p.deathday);
+          document.getElementById("detailAge").textContent = `${ageAtDeath} (Passed ${formatPrettyDate(p.deathday)})`;
+        } else {
+          const currentAge = calculateExactAge(p.birthday, todayStr);
+          document.getElementById("detailAge").textContent = currentAge !== null ? `${currentAge} years old` : "Unknown";
+        }
+
+        document.getElementById("personalLoading").classList.add("hidden");
+        document.getElementById("personalContent").classList.remove("hidden");
+      }
+
+      function populateMoviesTab(p) {
+        const castMovies = (p.movie_credits && p.movie_credits.cast) || [];
+        const uniqueMap = new Map();
+        for (const m of castMovies) {
+          if (!uniqueMap.has(m.id)) {
+            uniqueMap.set(m.id, m);
+          }
+        }
+
+        let movies = Array.from(uniqueMap.values());
+        document.getElementById("movieCountPill").textContent = movies.length;
+
+        const query = document.getElementById("movieSearchInput").value.trim().toLowerCase();
+        if (query) {
+          movies = movies.filter(
+            (m) =>
+              (m.title && m.title.toLowerCase().includes(query)) ||
+              (m.character && m.character.toLowerCase().includes(query)) ||
+              (m.release_date && m.release_date.includes(query))
+          );
+        }
+
+        const sortBy = document.getElementById("movieSortSelect").value;
+        const showFilmingAge = document.getElementById("showFilmingAgeToggle").checked;
+
+        movies.sort((a, b) => {
+          if (sortBy === "popular") {
+            return (b.popularity || 0) - (a.popularity || 0);
+          }
+          const dateA = a.release_date || (sortBy === "oldest" ? "9999-12-31" : "0000-01-01");
+          const dateB = b.release_date || (sortBy === "oldest" ? "9999-12-31" : "0000-01-01");
+          return sortBy === "oldest" ? dateA.localeCompare(dateB) : dateB.localeCompare(dateA);
+        });
+
+        const grid = document.getElementById("moviesGrid");
+        if (movies.length === 0) {
+          grid.innerHTML = `<p class="col-span-full text-center text-slate-500 dark:text-slate-400 py-8 text-sm">No matching movies found.</p>`;
+          return;
+        }
+
+        grid.innerHTML = movies
+          .map((m) => {
+            const posterUrl = m.poster_path ? `${IMG_BASE}/w300${m.poster_path}` : PLACEHOLDER_POSTER;
+            const releaseYear = m.release_date ? m.release_date.slice(0, 4) : "TBA";
+            const ageAtRelease = calculateExactAge(p.birthday, m.release_date);
+
+            let ageBadgeHtml = `<span class="text-xs text-slate-400 dark:text-slate-500">Release date unknown</span>`;
+            if (ageAtRelease !== null && ageAtRelease >= 0) {
+              const filmingEst = Math.max(0, ageAtRelease - 1);
+              ageBadgeHtml = `
+                <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-amber-500/15 border border-amber-500/30 text-amber-700 dark:text-amber-300 text-xs font-bold">
+                  <span>Age in movie: ${ageAtRelease} yrs</span>
+                </div>
+                ${showFilmingAge
+                  ? `<p class="text-[11px] text-slate-500 dark:text-slate-400 mt-1">Est. filming age: ~${filmingEst} yrs</p>`
+                  : ""
+                }
+              `;
+            }
+
+            return `
+              <article class="flex gap-3.5 bg-slate-50/90 dark:bg-slate-950/80 border border-slate-200/80 dark:border-slate-800 rounded-2xl p-3.5 hover:border-slate-300 dark:hover:border-slate-700 transition-colors">
+                <img
+                  src="${posterUrl}"
+                  alt="${escapeHtml(m.title)}"
+                  class="w-20 h-28 rounded-xl object-cover bg-slate-200 dark:bg-slate-900 flex-shrink-0 border border-slate-200 dark:border-slate-800"
+                  loading="lazy"
+                />
+                <div class="min-w-0 flex-1 flex flex-col justify-between">
+                  <div>
+                    <div class="flex items-start justify-between gap-2">
+                      <h4 class="font-heading font-bold text-sm text-slate-900 dark:text-white leading-snug line-clamp-2">
+                        ${escapeHtml(m.title)}
+                      </h4>
+                      <span class="text-xs font-semibold text-slate-500 dark:text-slate-400 flex-shrink-0">${escapeHtml(releaseYear)}</span>
+                    </div>
+                    ${m.character
+                ? `<p class="text-xs text-slate-500 dark:text-slate-400 mt-1 truncate">as <span class="text-slate-700 dark:text-slate-300 font-medium">${escapeHtml(m.character)}</span></p>`
+                : ""
+              }
+                  </div>
+
+                  <div class="mt-2.5">
+                    ${ageBadgeHtml}
+                  </div>
+                </div>
+              </article>
+            `;
+          })
+          .join("");
+      }
+
+      // Tab Switcher
+      window.switchTab = function (tabName) {
+        const btnPersonal = document.getElementById("tabBtnPersonal");
+        const btnMovies = document.getElementById("tabBtnMovies");
+        const panelPersonal = document.getElementById("panelPersonal");
+        const panelMovies = document.getElementById("panelMovies");
+
+        if (tabName === "personal") {
+          btnPersonal.className = "px-4 py-3 text-sm font-semibold border-b-2 border-amber-500 text-amber-700 dark:text-amber-300 transition-all";
+          btnMovies.className = "px-4 py-3 text-sm font-semibold border-b-2 border-transparent text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200 transition-all flex items-center gap-2";
+          panelPersonal.classList.remove("hidden");
+          panelMovies.classList.add("hidden");
+        } else {
+          btnMovies.className = "px-4 py-3 text-sm font-semibold border-b-2 border-amber-500 text-amber-700 dark:text-amber-300 transition-all flex items-center gap-2";
+          btnPersonal.className = "px-4 py-3 text-sm font-semibold border-b-2 border-transparent text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200 transition-all";
+          panelMovies.classList.remove("hidden");
+          panelPersonal.classList.add("hidden");
+        }
+      };
+
+      window.resetToToday = function () {
+        clearGlobalSearch();
+        const now = new Date();
+        const yyyy = now.getFullYear();
+        const mm = String(now.getMonth() + 1).padStart(2, "0");
+        const dd = String(now.getDate()).padStart(2, "0");
+        dateSelector.value = `${yyyy}-${mm}-${dd}`;
+        loadBirthdaysForDate(now.getMonth() + 1, now.getDate());
+      };
+
+      // Event Listeners
+      dateSelector.addEventListener("change", (e) => {
+        if (!e.target.value) return;
+        clearGlobalSearch();
+        const [, mm, dd] = e.target.value.split("-").map(Number);
+        loadBirthdaysForDate(mm, dd);
+      });
+
+      todayBtn.addEventListener("click", window.resetToToday);
+      celebFilterInput.addEventListener("input", renderCelebrityStrip);
+
+      document.getElementById("movieSortSelect").addEventListener("change", () => {
+        if (currentPersonDetails) populateMoviesTab(currentPersonDetails);
+      });
+
+      document.getElementById("showFilmingAgeToggle").addEventListener("change", () => {
+        if (currentPersonDetails) populateMoviesTab(currentPersonDetails);
+      });
+
+      document.getElementById("movieSearchInput").addEventListener("input", () => {
+        if (currentPersonDetails) populateMoviesTab(currentPersonDetails);
+      });
+
+      // Start App
+      window.resetToToday();
+    })();
+  </script>
+</body>
+
+</html>

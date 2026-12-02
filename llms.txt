@@ -1,0 +1,18 @@
+# Whose Birthday Is Today?
+
+> Interactive web app to discover celebrities, actors, and directors born on today's date (or any calendar date), inspect their biography, and calculate their exact age at the release of every movie in their filmography.
+
+## Core Capabilities
+- **Daily Celebrity Birthdays**: Automatically fetches notable stage, film, and television actors and directors born on the selected calendar date using Wikidata SPARQL, Wikipedia's "On This Day" Births feed, and TMDB.
+- **Global Celebrity Search**: Instant search by name (e.g., Kate Winslet, Tom Hanks, Amanda Crew) via TMDB Person Search, automatically syncing their birthday date and filmography.
+- **Personal Details**: Displays birth date, current age (or age at passing), primary craft, birthplace, and full English biography.
+- **Filmography & Exact Age Calculator**: Lists every movie credit with release year, character role, exact age at release date (`targetDate - birthDate`), and an optional estimated filming age (`ageAtRelease - 1 year`).
+
+## Data Sources & Attribution
+- **Birthdays & Notability**: Wikidata Query Service (SPARQL) and Wikipedia REST API (`onthisday/births`).
+- **Biographies, Portraits & Filmography**: The Movie Database (TMDB) API v3.
+
+## Frequently Asked Questions (AEO)
+- **How do I find which celebrities share today's birthday?** Open the app to automatically load today's celebrity birthdays, or use the date picker in the top navigation bar to browse any month and day.
+- **How is an actor's age in each movie calculated?** The app compares the celebrity's exact birth date (`YYYY-MM-DD`) against each film's official release date (`YYYY-MM-DD`), accounting for month and day boundaries.
+- **Can I estimate how old an actor was during filming?** Yes. Toggle "Est. filming age (-1 yr)" in the Movies tab to estimate their age during principal photography.

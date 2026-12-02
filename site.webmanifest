@@ -1,0 +1,23 @@
+{
+  "name": "Whose Birthday Is Today? — Celebrity Birthdays & Movie Age Explorer",
+  "short_name": "Whose Birthday?",
+  "description": "Discover famous actors and filmmakers born today, explore their biographies, and calculate their exact age at the release of every movie they starred in.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0b0f19",
+  "theme_color": "#0b0f19",
+  "icons": [
+    {
+      "src": "favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "apple-touch-icon.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
