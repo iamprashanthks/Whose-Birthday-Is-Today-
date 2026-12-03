@@ -71,6 +71,7 @@
             "Global celebrity search by name via TMDB",
             "Exact age calculation at each movie's release date",
             "Optional estimated filming age (-1 year) toggle",
+            "Favourite celebrities saved locally and grouped by birth month",
             "Light and dark mode theme support"
           ]
         },
@@ -198,8 +199,14 @@
           </div>
         </a>
 
-        <!-- Mobile-only Theme + Support Controls -->
+        <!-- Mobile-only Favourites + Theme + Support Controls -->
         <div class="flex lg:hidden items-center gap-2 flex-shrink-0">
+          <button type="button" onclick="openFavouritesModal()" aria-label="Open Favourite Celebrities"
+            class="h-10 px-3 rounded-xl border border-amber-300/80 dark:border-amber-500/30 bg-amber-50/90 dark:bg-amber-500/10 text-amber-800 dark:text-amber-300 hover:bg-amber-100 dark:hover:bg-amber-500/20 text-xs font-semibold inline-flex items-center gap-1.5 transition-colors">
+            <span>⭐</span>
+            <span class="fav-count-badge font-bold">0</span>
+          </button>
+
           <button type="button" onclick="toggleTheme()" aria-label="Toggle Light or Dark Theme"
             class="theme-toggle-btn h-10 px-3 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-100/80 dark:bg-slate-900 text-slate-700 dark:text-slate-200 hover:bg-slate-200/70 dark:hover:bg-slate-800 text-xs font-semibold inline-flex items-center gap-1.5 transition-colors">
             <span class="theme-icon">☀️</span>
@@ -246,9 +253,17 @@
           </button>
         </div>
 
-        <!-- Desktop Theme Toggle + Support Button -->
+        <!-- Desktop Favourites + Theme Toggle + Support Button -->
         <div
           class="hidden lg:flex items-center gap-2 flex-shrink-0 pl-1 border-l border-slate-200 dark:border-slate-800">
+          <button type="button" onclick="openFavouritesModal()" aria-label="Open Favourite Celebrities"
+            class="h-10 px-3.5 rounded-xl border border-amber-300/80 dark:border-amber-500/30 bg-amber-50/90 dark:bg-amber-500/10 text-amber-800 dark:text-amber-300 hover:bg-amber-100 dark:hover:bg-amber-500/20 text-xs font-semibold inline-flex items-center gap-1.5 transition-colors">
+            <span>⭐</span>
+            <span>Favourites</span>
+            <span
+              class="fav-count-badge px-1.5 py-0.5 text-[11px] font-bold rounded-full bg-amber-500/20 text-amber-900 dark:text-amber-200">0</span>
+          </button>
+
           <button type="button" onclick="toggleTheme()" aria-label="Toggle Light or Dark Theme"
             class="theme-toggle-btn h-10 px-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-100/80 dark:bg-slate-900 text-slate-700 dark:text-slate-200 hover:bg-slate-200/70 dark:hover:bg-slate-800 text-xs font-semibold inline-flex items-center gap-1.5 transition-colors">
             <span class="theme-icon">☀️</span>
@@ -392,14 +407,23 @@
 
           <!-- Right Column: Name & Biography -->
           <div class="md:col-span-2 space-y-4">
-            <div>
-              <span id="spotlightBadge"
-                class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-500/10 border border-amber-500/25 text-amber-700 dark:text-amber-300 text-xs font-semibold mb-2">
-                🎉 Birthday Spotlight
-              </span>
-              <h2 id="detailName"
-                class="font-heading font-extrabold text-2xl sm:text-3xl text-slate-900 dark:text-white tracking-tight">
-              </h2>
+            <div class="flex flex-wrap items-start justify-between gap-3">
+              <div>
+                <span id="spotlightBadge"
+                  class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-500/10 border border-amber-500/25 text-amber-700 dark:text-amber-300 text-xs font-semibold mb-2">
+                  🎉 Birthday Spotlight
+                </span>
+                <h2 id="detailName"
+                  class="font-heading font-extrabold text-2xl sm:text-3xl text-slate-900 dark:text-white tracking-tight">
+                </h2>
+              </div>
+
+              <!-- Add / Remove Favourite Button -->
+              <button type="button" id="toggleFavouriteBtn" onclick="toggleCurrentFavourite()"
+                class="h-10 px-4 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-100/80 dark:bg-slate-800 text-slate-800 dark:text-slate-100 hover:border-amber-400 text-xs sm:text-sm font-semibold inline-flex items-center gap-2 transition-all flex-shrink-0">
+                <span id="favBtnIcon">☆</span>
+                <span id="favBtnText">Add to Favourite</span>
+              </button>
             </div>
 
             <div class="space-y-2.5">
@@ -550,6 +574,41 @@
     </div>
   </footer>
 
+  <!-- ===================================================================== -->
+  <!-- FAVOURITES MODAL (GROUPED BY BIRTH MONTH)                             -->
+  <!-- ===================================================================== -->
+  <div id="favouritesModalOverlay" onclick="if (event.target === this) closeFavouritesModal()"
+    class="hidden fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-xs flex items-center justify-center p-4"
+    role="dialog" aria-modal="true" aria-labelledby="favModalTitle">
+    <div
+      class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl max-w-2xl w-full max-h-[85vh] flex flex-col shadow-2xl overflow-hidden">
+      <!-- Modal Header -->
+      <div
+        class="px-6 py-4 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between gap-3 bg-slate-50/70 dark:bg-slate-950/60">
+        <div class="flex items-center gap-2.5">
+          <span class="text-xl">⭐</span>
+          <div>
+            <h3 id="favModalTitle"
+              class="font-heading font-extrabold text-base sm:text-lg text-slate-900 dark:text-white">
+              Favourite Celebrities
+            </h3>
+            <p class="text-xs text-slate-500 dark:text-slate-400">
+              Organised chronologically by birth month
+            </p>
+          </div>
+        </div>
+
+        <button type="button" onclick="closeFavouritesModal()" aria-label="Close Favourites"
+          class="w-8 h-8 rounded-full flex items-center justify-center text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 hover:bg-slate-200/60 dark:hover:bg-slate-800 transition-colors">
+          ✕
+        </button>
+      </div>
+
+      <!-- Modal Body (Month-Grouped List) -->
+      <div id="favouritesModalBody" class="p-5 sm:p-6 overflow-y-auto space-y-6 flex-1"></div>
+    </div>
+  </div>
+
   <script>
     (function () {
       // =========================================================================
@@ -635,19 +694,53 @@
       // =========================================================================
       // 4. API & DATE UTILITIES
       // =========================================================================
-      async function tmdbFetch(endpoint) {
+      async function tmdbFetch(endpoint, retries = 2) {
         const separator = endpoint.includes("?") ? "&" : "?";
         const url = `https://api.themoviedb.org/3${endpoint}${separator}api_key=${TMDB_API_KEY}&language=en-US`;
-        const res = await fetch(url, {
-          headers: {
-            Authorization: `Bearer ${TMDB_READ_TOKEN}`,
-            Accept: "application/json"
+
+        for (let attempt = 0; attempt <= retries; attempt++) {
+          const controller = new AbortController();
+          const timer = setTimeout(() => controller.abort(), 8000);
+          try {
+            const res = await fetch(url, {
+              signal: controller.signal,
+              headers: {
+                Authorization: `Bearer ${TMDB_READ_TOKEN}`,
+                Accept: "application/json"
+              }
+            });
+            clearTimeout(timer);
+
+            if ((res.status === 429 || res.status >= 500) && attempt < retries) {
+              const retryAfter = parseInt(res.headers.get("Retry-After") || "0", 10);
+              const waitMs = retryAfter > 0 ? retryAfter * 1000 : 350 * (attempt + 1);
+              await new Promise((r) => setTimeout(r, waitMs));
+              continue;
+            }
+
+            if (!res.ok) {
+              throw new Error(`TMDB API Error (${res.status})`);
+            }
+            return res.json();
+          } catch (err) {
+            clearTimeout(timer);
+            if (attempt < retries) {
+              await new Promise((r) => setTimeout(r, 350 * (attempt + 1)));
+              continue;
+            }
+            throw err;
           }
-        });
-        if (!res.ok) {
-          throw new Error(`TMDB API Error (${res.status})`);
         }
-        return res.json();
+      }
+
+      async function mapInBatches(items, batchSize, mapper) {
+        const results = [];
+        for (let i = 0; i < items.length; i += batchSize) {
+          const batch = items.slice(i, i + batchSize);
+          const batchResults = await Promise.all(batch.map(mapper));
+          results.push(...batchResults);
+        }
+        return results;
       }
 
       function calculateExactAge(birthDateStr, targetDateStr) {
@@ -795,22 +888,17 @@
       // =========================================================================
       async function fetchFromWikidata(month, day) {
         const controller = new AbortController();
-        const timer = setTimeout(() => controller.abort(), 10000);
+        const timer = setTimeout(() => controller.abort(), 12000);
 
-        // Covers Stage/Screen Actors (Q33999), Film Actors (Q10800557), TV Actors (Q10798782), Voice Actors (Q2405480), Directors (Q2526255)
-        // Limit raised to 60 so stars like Amanda Crew (June 5) are never cut off
+        // Fast query without multi-occupation VALUES join so Wikidata responds reliably
         const sparql = `
-          SELECT ?tmdbId (MAX(?sl) AS ?sitelinks) WHERE {
-            VALUES ?occ { wd:Q33999 wd:Q10800557 wd:Q10798782 wd:Q2526255 }
-            ?person wdt:P31 wd:Q5;
-                    wdt:P106 ?occ;
+          SELECT ?tmdbId ?sl WHERE {
+            ?person wdt:P4985 ?tmdbId;
                     wdt:P569 ?birthDate;
-                    wdt:P4985 ?tmdbId;
                     wikibase:sitelinks ?sl.
-            FILTER(MONTH(?birthDate) = ${month} && DAY(?birthDate) = ${day})
+            FILTER(MONTH(?birthDate) = ${month} && DAY(?birthDate) = ${day} && ?sl > 10)
           }
-          GROUP BY ?tmdbId
-          ORDER BY DESC(?sitelinks)
+          ORDER BY DESC(?sl)
           LIMIT 60
         `;
 
@@ -827,12 +915,20 @@
 
         const data = await res.json();
         const rows = data.results?.bindings || [];
-        return rows
-          .map((r) => ({
-            tmdbId: r.tmdbId?.value,
-            sitelinks: parseInt(r.sitelinks?.value || "0", 10)
-          }))
-          .filter((item) => item.tmdbId);
+        const seen = new Set();
+        const candidates = [];
+
+        for (const r of rows) {
+          const tmdbId = r.tmdbId?.value;
+          if (!tmdbId || seen.has(tmdbId)) continue;
+          seen.add(tmdbId);
+          candidates.push({
+            tmdbId,
+            sitelinks: parseInt(r.sl?.value || "0", 10)
+          });
+          if (candidates.length >= 40) break;
+        }
+        return candidates;
       }
 
       async function fetchFromWikipediaOnThisDay(month, day) {
@@ -840,9 +936,13 @@
         const dd = String(day).padStart(2, "0");
         const expectedSuffix = `-${mm}-${dd}`;
 
+        const controller = new AbortController();
+        const timer = setTimeout(() => controller.abort(), 9000);
         const wikiRes = await fetch(
-          `https://en.wikipedia.org/api/rest_v1/feed/onthisday/births/${mm}/${dd}`
+          `https://en.wikipedia.org/api/rest_v1/feed/onthisday/births/${mm}/${dd}`,
+          { signal: controller.signal }
         );
+        clearTimeout(timer);
         if (!wikiRes.ok) return [];
         const wikiData = await wikiRes.json();
 
@@ -850,24 +950,57 @@
           /actor|actress|director|filmmaker|comedian|singer|entertainer|producer/i.test(b.text || "")
         );
 
-        const profiles = await Promise.all(
-          entertainers.slice(0, 40).map(async (item) => {
-            try {
-              const name = item.pages?.[0]?.normalizedtitle || item.text.split(",")[0].trim();
-              const searchData = await tmdbFetch(`/search/person?query=${encodeURIComponent(name)}`);
-              const best = (searchData.results || [])[0];
-              if (!best) return null;
-              const profile = await tmdbFetch(`/person/${best.id}`);
-              if (!profile.birthday || !profile.birthday.endsWith(expectedSuffix)) return null;
-              profile._sitelinks = 35;
-              return profile;
-            } catch (_) {
-              return null;
-            }
-          })
-        );
+        // Wikipedia returns births oldest-first; reverse() prioritizes modern & contemporary stars (e.g. Emma Watson)
+        const recentFirst = [...entertainers].reverse().slice(0, 45);
+        const profiles = await mapInBatches(recentFirst, 6, async (item) => {
+          try {
+            const rawName = item.pages?.[0]?.normalizedtitle || (item.text || "").split(",")[0].trim();
+            const cleanName = rawName.replace(/\s*\([^)]*\)\s*$/, "").trim();
+            if (!cleanName) return null;
+            const searchData = await tmdbFetch(`/search/person?query=${encodeURIComponent(cleanName)}`);
+            const best = (searchData.results || [])[0];
+            if (!best) return null;
+            const profile = await tmdbFetch(`/person/${best.id}`);
+            if (!profile.birthday || !profile.birthday.endsWith(expectedSuffix)) return null;
+            profile._sitelinks = 35;
+            return profile;
+          } catch (_) {
+            return null;
+          }
+        });
 
         return profiles.filter(Boolean);
+      }
+
+      function sortCelebritiesFamousLeftOlderRight(list) {
+        const filmDepts = new Set(["Acting", "Directing", "Writing", "Production"]);
+        const getBirthYear = (p) => {
+          const y = parseInt((p.birthday || "").slice(0, 4), 10);
+          return Number.isFinite(y) ? y : 1900;
+        };
+        // Keep contemporary / living famous stars on the left; push older-generation & deceased legends to the right
+        const isOlderTier = (p) => Boolean(p.deathday) || getBirthYear(p) < 1945;
+
+        const getFameScore = (p) => {
+          const deptBonus = filmDepts.has(p.known_for_department) ? 35 : 0;
+          return deptBonus + (p.popularity || 0) * 5 + (p._sitelinks || 0) * 0.35;
+        };
+
+        return [...list].sort((a, b) => {
+          const olderA = isOlderTier(a);
+          const olderB = isOlderTier(b);
+          if (olderA !== olderB) return olderA ? 1 : -1;
+
+          if (!olderA) {
+            // Left side: most famous contemporary celebrities first
+            return getFameScore(b) - getFameScore(a);
+          }
+
+          // Right side: older celebrities ordered newer -> older as you scroll right, with fame tiebreaker
+          const yearDiff = getBirthYear(b) - getBirthYear(a);
+          if (yearDiff !== 0) return yearDiff;
+          return getFameScore(b) - getFameScore(a);
+        });
       }
 
       async function fetchCelebritiesForDate(month, day) {
@@ -880,32 +1013,32 @@
 
         try {
           const wikiCandidates = await fetchFromWikidata(month, day);
-          // Batch in chunks of 20 so TMDB rate limits are respected smoothly
-          for (let i = 0; i < wikiCandidates.length; i += 20) {
-            const batch = wikiCandidates.slice(i, i + 20);
-            const fetched = await Promise.all(
-              batch.map(async (c) => {
-                try {
-                  const p = await tmdbFetch(`/person/${c.tmdbId}`);
-                  if (!p.birthday || !p.birthday.endsWith(expectedSuffix)) return null;
-                  p._sitelinks = c.sitelinks;
-                  return p;
-                } catch (_) {
-                  return null;
-                }
-              })
-            );
-            profiles.push(...fetched.filter(Boolean));
-          }
+          const fetched = await mapInBatches(wikiCandidates, 8, async (c) => {
+            try {
+              const p = await tmdbFetch(`/person/${c.tmdbId}`);
+              if (!p.birthday || !p.birthday.endsWith(expectedSuffix)) return null;
+              p._sitelinks = c.sitelinks;
+              return p;
+            } catch (_) {
+              return null;
+            }
+          });
+          profiles.push(...fetched.filter(Boolean));
         } catch (err) {
           console.warn("Wikidata primary failed, switching to Wikipedia feed:", err);
         }
 
-        // Always merge Wikipedia On This Day births if results are sparse
+        // Merge Wikipedia On This Day births if Wikidata returned fewer than 15 results
         if (profiles.length < 15) {
-          const fallbackProfiles = await fetchFromWikipediaOnThisDay(month, day);
-          profiles = [...profiles, ...fallbackProfiles];
-          sourceLabel = "Wikidata + Wikipedia + TMDB";
+          try {
+            const fallbackProfiles = await fetchFromWikipediaOnThisDay(month, day);
+            profiles = [...profiles, ...fallbackProfiles];
+            sourceLabel = profiles.length > fallbackProfiles.length
+              ? "Wikidata + Wikipedia + TMDB"
+              : "Wikipedia + TMDB";
+          } catch (err) {
+            console.warn("Wikipedia fallback failed:", err);
+          }
         }
 
         const uniqueMap = new Map();
@@ -915,12 +1048,7 @@
           }
         }
 
-        const sorted = Array.from(uniqueMap.values()).sort((a, b) => {
-          const scoreA = (a._sitelinks || 0) * 2 + (a.popularity || 0);
-          const scoreB = (b._sitelinks || 0) * 2 + (b.popularity || 0);
-          return scoreB - scoreA;
-        });
-
+        const sorted = sortCelebritiesFamousLeftOlderRight(Array.from(uniqueMap.values()));
         return { list: sorted, sourceLabel };
       }
 
@@ -941,7 +1069,7 @@
         if (!forcedPerson) workspaceCard.classList.add("hidden");
         celebFilterInput.value = "";
 
-        const cacheKey = `wbit_v3_${month}_${day}`;
+        const cacheKey = `wbit_v5_${month}_${day}`;
         const cached = localStorage.getItem(cacheKey);
 
         try {
@@ -956,7 +1084,7 @@
             const result = await fetchCelebritiesForDate(month, day);
             list = result.list;
             sourceLabel = result.sourceLabel;
-            if (list.length > 0) {
+            if (list.length >= 6) {
               try {
                 localStorage.setItem(cacheKey, JSON.stringify({ list, sourceLabel }));
               } catch (_) { }
@@ -1090,6 +1218,8 @@
           const currentAge = calculateExactAge(p.birthday, todayStr);
           document.getElementById("detailAge").textContent = currentAge !== null ? `${currentAge} years old` : "Unknown";
         }
+
+        updateFavouriteButtonState(p.id);
 
         document.getElementById("personalLoading").classList.add("hidden");
         document.getElementById("personalContent").classList.remove("hidden");
@@ -1240,7 +1370,198 @@
         if (currentPersonDetails) populateMoviesTab(currentPersonDetails);
       });
 
-      // Start App
+      // =========================================================================
+      // 8. FAVOURITES MANAGEMENT (Persisted in localStorage & Grouped by Month)
+      // =========================================================================
+      const FAV_STORAGE_KEY = "wbit_favourites_v1";
+      const MONTH_NAMES = [
+        "January", "February", "March", "April", "May", "June",
+        "July", "August", "September", "October", "November", "December"
+      ];
+
+      function getFavourites() {
+        try {
+          return JSON.parse(localStorage.getItem(FAV_STORAGE_KEY)) || [];
+        } catch (_) {
+          return [];
+        }
+      }
+
+      function saveFavourites(list) {
+        localStorage.setItem(FAV_STORAGE_KEY, JSON.stringify(list));
+        updateFavouriteBadges();
+      }
+
+      function updateFavouriteBadges() {
+        const count = getFavourites().length;
+        document.querySelectorAll(".fav-count-badge").forEach((el) => {
+          el.textContent = count;
+        });
+      }
+
+      function isCelebrityFavourite(personId) {
+        return getFavourites().some((f) => f.id === personId);
+      }
+
+      function updateFavouriteButtonState(personId) {
+        const btn = document.getElementById("toggleFavouriteBtn");
+        const icon = document.getElementById("favBtnIcon");
+        const text = document.getElementById("favBtnText");
+        if (!btn || !icon || !text) return;
+
+        const saved = isCelebrityFavourite(personId);
+        if (saved) {
+          btn.className =
+            "h-10 px-4 rounded-xl border border-amber-400 dark:border-amber-500/50 bg-amber-500/15 text-amber-800 dark:text-amber-300 text-xs sm:text-sm font-bold inline-flex items-center gap-2 transition-all flex-shrink-0";
+          icon.textContent = "⭐";
+          text.textContent = "Favourited";
+        } else {
+          btn.className =
+            "h-10 px-4 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-100/80 dark:bg-slate-800 text-slate-800 dark:text-slate-100 hover:border-amber-400 text-xs sm:text-sm font-semibold inline-flex items-center gap-2 transition-all flex-shrink-0";
+          icon.textContent = "☆";
+          text.textContent = "Add to Favourite";
+        }
+      }
+
+      window.toggleCurrentFavourite = function () {
+        if (!currentPersonDetails) return;
+        const p = currentPersonDetails;
+        let favs = getFavourites();
+
+        if (favs.some((f) => f.id === p.id)) {
+          favs = favs.filter((f) => f.id !== p.id);
+        } else {
+          favs.push({
+            id: p.id,
+            name: p.name,
+            birthday: p.birthday || "",
+            profile_path: p.profile_path || "",
+            known_for_department: p.known_for_department || "Acting"
+          });
+        }
+
+        saveFavourites(favs);
+        updateFavouriteButtonState(p.id);
+      };
+
+      window.removeFavouriteById = function (personId, event) {
+        if (event) event.stopPropagation();
+        const updated = getFavourites().filter((f) => f.id !== personId);
+        saveFavourites(updated);
+        if (currentPersonDetails && currentPersonDetails.id === personId) {
+          updateFavouriteButtonState(personId);
+        }
+        renderFavouritesModal();
+      };
+
+      window.openSavedFavourite = function (personId) {
+        closeFavouritesModal();
+        openSearchedCelebrity(personId);
+      };
+
+      window.openFavouritesModal = function () {
+        renderFavouritesModal();
+        document.getElementById("favouritesModalOverlay").classList.remove("hidden");
+      };
+
+      window.closeFavouritesModal = function () {
+        document.getElementById("favouritesModalOverlay").classList.add("hidden");
+      };
+
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") {
+          closeFavouritesModal();
+        }
+      });
+
+      function renderFavouritesModal() {
+        const body = document.getElementById("favouritesModalBody");
+        const favs = getFavourites();
+
+        if (favs.length === 0) {
+          body.innerHTML = `
+            <div class="text-center py-12 space-y-2">
+              <div class="text-3xl">⭐</div>
+              <h4 class="font-heading font-bold text-base text-slate-900 dark:text-white">No Favourite Celebrities Yet</h4>
+              <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 max-w-sm mx-auto">
+                Click <strong>"Add to Favourite"</strong> on any celebrity's profile to organise them here by birth month.
+              </p>
+            </div>
+          `;
+          return;
+        }
+
+        const groups = new Map();
+        favs.forEach((person) => {
+          let monthIdx = 12;
+          if (person.birthday && /^\d{4}-\d{2}-\d{2}$/.test(person.birthday)) {
+            monthIdx = parseInt(person.birthday.split("-")[1], 10) - 1;
+          }
+          if (!groups.has(monthIdx)) groups.set(monthIdx, []);
+          groups.get(monthIdx).push(person);
+        });
+
+        const sortedMonths = Array.from(groups.keys()).sort((a, b) => a - b);
+
+        body.innerHTML = sortedMonths
+          .map((mIdx) => {
+            const monthLabel = mIdx < 12 ? MONTH_NAMES[mIdx] : "Unknown Birth Month";
+            const people = groups.get(mIdx).sort((a, b) => {
+              const dayA = a.birthday ? parseInt(a.birthday.split("-")[2], 10) : 99;
+              const dayB = b.birthday ? parseInt(b.birthday.split("-")[2], 10) : 99;
+              return dayA - dayB;
+            });
+
+            const cardsHtml = people
+              .map((person) => {
+                const avatar = person.profile_path ? `${IMG_BASE}/w185${person.profile_path}` : PLACEHOLDER_AVATAR;
+                return `
+                  <div
+                    onclick="openSavedFavourite(${person.id})"
+                    class="flex items-center justify-between gap-3 p-3 rounded-2xl border border-slate-200/80 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-950/70 hover:border-amber-400 cursor-pointer transition-all"
+                  >
+                    <div class="flex items-center gap-3 min-w-0">
+                      <img src="${avatar}" alt="${escapeHtml(person.name)}" class="w-11 h-14 rounded-xl object-cover bg-slate-200 dark:bg-slate-800 flex-shrink-0" />
+                      <div class="min-w-0">
+                        <p class="font-heading font-bold text-sm text-slate-900 dark:text-white truncate">${escapeHtml(person.name)}</p>
+                        <p class="text-xs text-amber-700 dark:text-amber-300 font-medium mt-0.5">
+                          🎂 ${escapeHtml(formatPrettyDate(person.birthday))}
+                        </p>
+                      </div>
+                    </div>
+
+                    <button
+                      type="button"
+                      onclick="removeFavouriteById(${person.id}, event)"
+                      title="Remove from Favourites"
+                      class="px-2.5 py-1.5 rounded-lg text-xs font-medium text-slate-400 hover:text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-950/50 transition-colors flex-shrink-0"
+                    >
+                      Remove
+                    </button>
+                  </div>
+                `;
+              })
+              .join("");
+
+            return `
+              <div class="space-y-2.5">
+                <div class="flex items-center justify-between border-b border-slate-200/80 dark:border-slate-800 pb-1.5">
+                  <h4 class="font-heading font-bold text-xs uppercase tracking-wider text-amber-700 dark:text-amber-400">
+                    ${monthLabel}
+                  </h4>
+                  <span class="text-[11px] font-semibold text-slate-400">${people.length} saved</span>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                  ${cardsHtml}
+                </div>
+              </div>
+            `;
+          })
+          .join("");
+      }
+
+      // Initialize Favourites Badge & Start App
+      updateFavouriteBadges();
       window.resetToToday();
     })();
   </script>
